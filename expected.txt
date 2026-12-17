@@ -1,0 +1,22 @@
+=== Saari5_Check.py ===
+PASS. Five positive masses. All initial separations are nonzero.
+PASS. On the radius 2^-160 box, the contraction norm is below 2^-50.
+PASS. The centre moves by less than 2^-50 times the box radius.
+PASS. All ten distances and all five centred radii vary at the certified root.
+PASS. 22496 < [t^20]U < 22497.
+With reflection, time reversal and Lagrange-Jacobi, I first changes at order 22.
+=== Saari5_Direct.py ===
+Direct inertia expansion on the input box passed.
+Intervals for orders 1 through 21 contain zero and lie in (-1e-20,1e-20).
+The coefficient at order 22 is strictly between 22496/231 and 22497/231.
+=== PositionAudit.py ===
+Position equations for [t^2]I through [t^20]I, even orders only
+Upper numerator for the maximum row sum over 10^145 16236081233490391934669954900103501170569325196962696817806436331870617807822221712837854664829923147575559049
+Upper numerator for the displacement over 10^145 3004870184470250458594227728642
+Endpoints for [t^22]I over 10^145 973856625251761558549866140124947023612043530617953458109886917855452723691569924702994516300329470373214999348217020291342257811384175581459048216 973856625251761558549866140124947023778279856856531564456469756409352617644573434696660080464983990463920469755861861014807886607594241838582880156
+PASS. Both strict contraction bounds, order 22 and 15 variation tests.
+Odd coefficients vanish by the initial-data symmetry in the proof.
+=== NegativeTest.py ===
+PASS. Both original centres match exactly.
+PASS. Saari5_Check.py rejected the shifted centre at its displacement test.
+PASS. PositionAudit.py rejected the shifted centre at its displacement test.

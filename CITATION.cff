@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this research note and its accompanying verification software."
+type: software
+title: "A five-body motion with inertia first changing at order 22"
+authors:
+  - name: Singularitree
+    website: https://github.com/Singularytree
+version: "1.0.0"
+repository-code: "https://github.com/Singularytree/five-body-inertia-order-22"
+abstract: "Two computer-assisted certificates for a planar Newtonian five-body motion whose first 21 inertia derivatives vanish at one instant and whose 22nd derivative is positive."
+keywords:
+  - celestial mechanics
+  - interval arithmetic
+  - five-body problem
+preferred-citation:
+  type: report
+  title: "A five-body motion with inertia first changing at order 22"
+  authors:
+    - name: Singularitree
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/Singularytree/five-body-inertia-order-22/blob/main/Saari5_Order22.pdf"

@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{182E49}
+\definecolor{teal}{HTML}{096760}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={A five-body motion with inertia first changing at order 22},pdfauthor={Singularitree},pdfsubject={Planar Newtonian dynamics, version 1.0.0}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal} CELESTIAL MECHANICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{navy}16 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{navy}Singularitree \quad / \quad v1.0.0}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\newcommand{\sect}[1]{\par{\color{navy}\sffamily\Large\bfseries #1}\par}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries #1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\CC}{\mathbb C}
+\begin{document}
+{\sffamily\bfseries\color{navy}\LARGE A five-body motion with inertia first changing at order 22\par}
+{\sffamily\color{teal}\href{https://github.com/Singularytree}{Singularitree}\quad / \quad Version 1.0.0\par}
+\lead{Abstract.}
+There exist five positive masses and a local, collision-free planar Newtonian solution for which the moment of inertia $I$ about the centre of mass satisfies
+\[
+ I(t)=I(0)+\alpha t^{22}+O(t^{24}),\qquad
+ \frac{22496}{231}<\alpha<\frac{22497}{231}.
+\]
+All ten mutual distances and all five distances to the centre of mass vary. In particular any universal single-instant test of rigidity using only the vanishing of the first $N$ inertia derivatives must have $N\ge22$, if such a test exists.
+
+This does not settle Saari's conjecture. The conjecture requires $I$ to remain constant on an interval, and here $I$ has a strict local minimum. The proof uses two interval computations. Priority and optimality remain open.
+
+\medskip
+\sect{1\quad Initial data with time-reversal symmetry}
+Set $G=1$. Write $x=(a,b,c,d,e,f,g,h,j,k)$. The positions, velocities and masses at time zero are
+\[
+\begin{array}{c|c|c|c}
+i &m_i & q_i & \dot q_i\\ \hline
+0&1&(0,0)&(0,0)\\
+1&h&(a,0)&(0,d)\\
+2&j&(1,0)&(0,e)\\
+3&k&(b,c)&(f,g)\\
+4&k&(b,-c)&(-f,g)
+\end{array}
+\]
+For orientation, approximate parameters rounded to nine decimal places are
+\[
+\begin{array}{rcrcr}
+a=0.464245098 && b=0.195976664 && c=0.704797695\\
+d=2.626536954 && e=3.827249832 && f=-1.977693964\\
+g=1.193503872 && h=2.109016967 && j=0.138707963\\
+k=0.161062244 &&&&
+\end{array}
+\]
+The exact parameters are defined by the unique zero in the box on page 2. Rounding them destroys the exact vanishing. Reflection about the horizontal axis, exchange of bodies 3 and 4, and time reversal preserve these initial data. Uniqueness makes both $I(t)$ and the positive potential $U(t)=\sum_{i<j}m_i m_j/|q_i-q_j|$ even. The solution is analytic near zero since the initial distances are positive.
+
+For $C=\sum_i m_iq_i/\sum_i m_i$, set $I=\sum_i m_i|q_i-C|^2$ and $2T=\sum_i m_i|\dot q_i-\dot C|^2$. Write $[t^n]$ for a Taylor coefficient. Define the ten-component function
+\[
+ F(x)=\big(2T(0)-U(0),\ [t^2]U,\ [t^4]U,\ldots,[t^{18}]U\big).
+\]
+The Lagrange--Jacobi identity gives $I''=4T-2U=4E+2U$, where $E=T-U$ is constant. Thus $F(x)=0$ implies $I^{(j)}(0)=0$ for $1\le j\le21$ and $[t^{22}]I=2[t^{20}]U/(22\cdot21)$. We now certify a zero and a strictly positive next coefficient.
+\newpage
+\sect{2\quad Certificate and proof}
+\lead{Taylor recurrence.} For each pair let $r(t)=|q_i(t)-q_j(t)|^2$ and $H(t)=r(t)^{-3/2}$. Denote their coefficients by $r_n,H_n$. The checker uses $H_0=1/(r_0\sqrt{r_0})$ and, by $2rH'=-3r'H$,
+\[
+ H_n=-\frac{\sum_{l=1}^n(2n+l)r_l H_{n-l}}{2n r_0}\quad(n\ge1).
+\]
+Newton's equation gives $[t^{n+2}]q_i$ by taking coefficient $n$ of $\sum_{j\ne i}m_j(q_j-q_i)H_{ij}$ and dividing by $(n+1)(n+2)$. The potential uses $rH$ for the reciprocal distance. For $M=\sum_i m_i$ the initial $2T$ is $M^{-1}\sum_{i<j}m_i m_j|\dot q_i-\dot q_j|^2$. The recurrence is differentiated with respect to the ten inputs by the product and chain rules.
+
+\lead{Existence.} The integer list \texttt{CENTER} in \texttt{Saari5\_Check.py} divided by $2^{384}$ defines $x_0$. Let $B$ be the closed box of sup radius $\rho=2^{-160}$ about $x_0$. The program encloses $F(x_0)$ and $DF(B)$ by interval arithmetic with endpoints in $2^{-384}\mathbb Z$. Multiplication and division round outwards by integer floors and ceilings. Integer square root gives a downward bound, with one unit added for the upper bound. All divisions exclude zero.
+
+Let $A$ be the exact rational inverse of the midpoint matrix of the derivative enclosure, obtained by elimination. The checks give the following bounds in the vector sup norm and its induced maximum row-sum norm,
+\[
+ \|A F(x_0)\|_\infty <2^{-50}\rho,\qquad
+ \sup_{x\in B}\|\mathrm{Id}-A DF(x)\|_\infty <2^{-50}.
+\]
+For $K(x)=x-AF(x)$, integrate its derivative on segments in the convex box. This gives
+\[
+  \|K(x)-x_0\|_\infty\le \|K(x)-K(x_0)\|_\infty+\|AF(x_0)\|_\infty
+  <2^{-49}\rho < \rho.
+\]
+Thus $K$ contracts the complete box into its interior. Its unique fixed point is an exact zero of $F$ since $A$ is invertible. Throughout $B$ the masses and initial separations are positive and $22496<[t^{20}]U<22497$. Section 1 gives the stated result.
+
+\lead{Changes in shape.} For every pair the checker separates at least one of $r_1,r_2$ from zero. At the certified root $I$ has zero coefficients at both orders. The identity
+$M|q_i-q_{\rm cm}|^2=\sum_{j\ne i}m_j r_{ij}-I$
+therefore lets the program check the same property for each squared radius. All five radii and all ten pair distances vary.
+
+
+\lead{A second certificate.} The position calculation solves for the ten even coefficients of $I$ through degree 20 directly. It uses balls on a $10^{-145}$ grid and differentiates the force via the matrix $H\,\mathrm{Id}-3Hzz^{\mathsf T}/r$ for $z=q_j-q_i$, including mass variations separately. The same strict contraction and displacement tests hold for this system and its own preconditioner. The norm bound makes the preconditioned Jacobian invertible, so the preconditioner is invertible as well. This check also encloses $[t^{22}]I$ directly and tests the fifteen variations.
+
+\lead{What the numbers mean.} The coefficient is approximately $97.38566$ in these units. The derivative itself is $22!$ times the coefficient. Since the leading power is even and its coefficient is positive, the inertia is strictly larger for all sufficiently small nonzero times on either side of the initial instant.
+
+\newpage
+\sect{3\quad Exact data and reproduction}
+The entries below are the signed integers $2^{384}(x_0)_i$, also in \texttt{box.json}. Join the two lines for each entry without spaces. The solution is the unique zero in the specified box around this centre.
+{\small
+\begin{verbatim}
+a   182921882085650826457177317471002259301743311154328446125856
+    84394030777997631235325451220401728280027693128505104343
+b   772187373266230082726993960486088243078683414712642659271706
+    2788775061086803684839402001669084139422567439491329842
+c   277704431341025162355230247470698898866412927793307830814103
+    39812381827401537053383705248744000131079555460059789724
+d   103490825319217313396165219237155128006516708314581388056872
+    035576895911281250725615126123076189873669819307508843752
+e   150801321586931665405546590460960735648414996181211125157104
+    033152054645376600668340836656432122261418925625070106311
+f   -77925109804752079620882050976694251215947844723749530565948
+    073307583248086218109994912254570024185475620771712516658
+g   470264469689553397490223093586819174848092665330498391628062
+    66129413473685429865969579881159946654394829926650230406
+h   830994995976874058026484454931713172607393167608582079412011
+    15357516456767142283688548049009043977652226170948154959
+j   546537200202926335089660861431886960397062737960677601781221
+    9960937778737777333649867919932456950716424607802739757
+k   634617552260500907273628756225757081166250129649676159077769
+    5886224973910346805855506267366004746309234482515789274
+\end{verbatim}
+}
+\lead{Reproduction.} From the repository run \texttt{python3 -I -B verify.py} or on Windows \texttt{py -3 -I -B verify.py} with Python 3.10 or later. No third-party packages are needed. The runner compares all four outputs with \texttt{expected.txt}.
+
+\begin{tabular}{@{}ll}
+\texttt{Saari5\_Check.py} & Potential and energy certificate\\
+\texttt{Saari5\_Direct.py} & Pair-distance consistency check only\\
+\texttt{PositionAudit.py} & Position and variation certificate\\
+\texttt{NegativeTest.py} & Both certificates reject the centre shifted in $a$ by $2^{-120}$
+\end{tabular}
+
+\lead{Scope.} A relative equilibrium has constant mutual distances. This example rules out inferring it from the first 21 vanishing derivatives alone, uniformly over positive masses. The masses here are unequal as a group. The result gives no equal-mass bound and no proof that a finite rigidity threshold exists. Ten parameters and symmetry suggest the order, but counting cannot prove a positive-mass zero exists. The argument relies on the supplied algorithms and Python integer arithmetic. It has no proof-assistant certification or independent human peer review.
+
+\lead{Related work.} D. Saari's constant-inertia question is described in \href{https://mathworld.wolfram.com/SaarisConjecture.html}{MathWorld}. T. Schmah and C. Stoica study \href{https://arxiv.org/abs/math/0510012}{generic vector fields}. A. Mitra and P. M. Cao's \href{https://arxiv.org/abs/2612.01111v2}{preprint v2} treats four equal masses. Their \href{https://saariproject.web.illinois.edu/proof-outline.html}{project outline, section 8}, reports a four-body derivative example. No four-body result is used here.
+
+{\small\textcolor{teal}{AI disclosure.} ChatGPT assisted with discovery, proof, software and writing. A separate AI review checked the result. See \texttt{NOTICE.md} for details.}
+\end{document}
